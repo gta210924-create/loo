@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Спортивные Упражнения | Спортсоветник</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 1rem;
+            text-align: center;
+        }
+        nav ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        nav li {
+            display: inline-block;
+            margin-right: 10px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+        }
+        nav a:hover {
+            background-color: #ffcc00;
+            color: #333;
+        }
+        section {
+            padding: 20px;
+            background-color: #fff;
+            margin: 20px auto;
+            max-width: 800px;
+            box-shadow: 0 0 10px rgba(0,0,0,.1);
+        }
+        form input[type="number"] {
+            padding: 10px;
+            width: 100px;
+            font-size: 16px;
+            border-radius: 4px;
+            outline: none;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #ffcc00;
+            color: #333;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #333;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Спортивные Упражнения</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Главная</a></li>
+                <li><a href="#">О нас</a></li>
+                <li><a href="#">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="recommendations">
+        <h2>Получите рекомендации упражнений:</h2>
+        <form id="ageForm">
+            <input type="number" placeholder="Возраст" required>
+            <button type="submit">Показать упражнения</button>
+        </form>
+        <div id="exercisesContainer"></div>
+    </section>
+
+    <footer>
+        © 2023 SportSovetnik
+    </footer>
+
+    <script>
+        document.querySelector('#ageForm').onsubmit = function(event) {
+            event.preventDefault(); // предотвращаем стандартную отправку формы
+            var userAge = this.querySelector('input').value;
+            fetch('/api/exercises/' + userAge)
+                .then(response => response.json())
+                .then(data => {
+                    renderExercises(data.exercises);
+                });
+        };
+
+        function renderExercises(exercisesList) {
+            var container = document.querySelector('#exercisesContainer');
+            container.innerHTML = '';
+            exercisesList.forEach(function(exercise) {
+                var div = document.createElement('div');
+                div.className = 'exercise-item';
+                div.innerHTML = `
+                    <h3>${exercise.title}</h3>
+                    <p>Описание: ${exercise.description}</p>
+                `;
+                container.appendChild(div);
+            });
+        }
+    </script>
+</body>
+</html>
